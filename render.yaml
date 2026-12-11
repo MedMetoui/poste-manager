@@ -8,6 +8,16 @@ services:
 
     plan: free
 
+
+
     buildCommand: npm install
 
     startCommand: npm start
+
+
+
+    envVars:
+
+      - key: POSTE_API_KEY
+
+        sync: false
