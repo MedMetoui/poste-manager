@@ -6,7 +6,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
 
@@ -16,9 +16,9 @@
 
 <link rel="stylesheet" href="style.css">
 
-
-
 </head>
+
+
 
 <body>
 
@@ -28,7 +28,7 @@
 
 
 
-    <div class="logo">
+    <div class="brand">
 
         POSTE MANAGER
 
@@ -36,7 +36,15 @@
 
 
 
-    <button class="menu-btn active" data-page="trackingPage">
+    <button class="nav-link active" data-page="dashboard">
+
+        Dashboard
+
+    </button>
+
+
+
+    <button class="nav-link" data-page="tracking">
 
         Tracking
 
@@ -44,7 +52,7 @@
 
 
 
-    <button class="menu-btn" data-page="pdfPage">
+    <button class="nav-link" data-page="bordereau">
 
         Bordereau PDF
 
@@ -52,15 +60,15 @@
 
 
 
-    <button class="menu-btn" data-page="shipmentPage">
+    <button class="nav-link" data-page="shipment">
 
-        Création Bordereau
+        Créer Bordereau
 
     </button>
 
 
 
-    <button class="menu-btn" data-page="historyPage">
+    <button class="nav-link" data-page="history">
 
         Historique
 
@@ -72,15 +80,65 @@
 
 
 
-<div class="main-content">
+<div class="main">
 
 
 
-    <div class="header">
+    <div class="topbar">
 
-        <h1>Poste Tunisienne Dashboard</h1>
+        <h1>Poste Tunisienne Manager</h1>
 
     </div>
+
+
+
+    <!-- DASHBOARD -->
+
+
+
+    <section id="dashboard" class="page active">
+
+
+
+        <div class="cards">
+
+
+
+            <div class="card stat">
+
+                <h3>Tracking</h3>
+
+                <span id="trackingCount">0</span>
+
+            </div>
+
+
+
+            <div class="card stat">
+
+                <h3>PDF</h3>
+
+                <span id="pdfCount">0</span>
+
+            </div>
+
+
+
+            <div class="card stat">
+
+                <h3>Historique</h3>
+
+                <span id="historyCount">0</span>
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </section>
 
 
 
@@ -88,7 +146,7 @@
 
 
 
-    <div id="trackingPage" class="page active">
+    <section id="tracking" class="page">
 
 
 
@@ -100,7 +158,7 @@
 
 
 
-            <div class="search-box">
+            <div class="search-row">
 
 
 
@@ -136,7 +194,7 @@
 
 
 
-    </div>
+    </section>
 
 
 
@@ -144,72 +202,4 @@
 
 
 
-    <div id="pdfPage" class="page">
-
-
-
-        <div class="card">
-
-
-
-            <h2>Bordereau PDF</h2>
-
-
-
-            <div class="search-box">
-
-
-
-                <input
-
-                    id="pdfInput"
-
-                    placeholder="EI004878108TN">
-
-
-
-                <button id="pdfBtn">
-
-                    Charger PDF
-
-                </button>
-
-
-
-            </div>
-
-
-
-            <iframe id="pdfViewer"></iframe>
-
-
-
-        </div>
-
-
-
-    </div>
-
-
-
-    <!-- CREATION -->
-
-
-
-    <div id="shipmentPage" class="page">
-
-
-
-        <div class="card">
-
-
-
-            <h2>Création Bordereau</h2>
-
-
-
-            <div class="grid">
-
-
-
-                <
+    <section id=
