@@ -4,7 +4,7 @@
 
   "version": "1.0.0",
 
-  "private": true,
+  "description": "Poste Tunisienne Shipment Manager",
 
   "main": "server.js",
 
