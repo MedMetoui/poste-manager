@@ -1,165 +1,34 @@
-const API_BASE =
-
-  "https://myship.poste.tn/brp-v4/api/ipost";
-
-
-
-const API_KEY =
-
-  process.env.POSTE_API_KEY;
-
-
-
-/*
-
- * Generic Request
-
- */
-
-async function request(endpoint, options = {}) {
-
-
-
-  console.log("Calling:", API_BASE + endpoint);
-
-
-
-  const response = await fetch(
-
-    API_BASE + endpoint,
-
-    {
-
-      ...options,
-
-      headers: {
-
-        Authorization: API_KEY,
-
-        Accept: "application/json",
-
-        ...(options.body
-
-          ? {
-
-              "Content-Type":
-
-                "application/json"
-
-            }
-
-          : {}),
-
-        ...(options.headers || {})
-
-      }
-
-    }
-
-  );
-
-
-
-  console.log(
-
-    "Response Status:",
-
-    response.status
-
-  );
-
-
-
-  return response;
-
-}
-
-
-
-/*
-
- * Tracking
-
- */
-
-async function getTracking(number) {
-
-
-
-  return request(
-
-    "/track?num=" +
-
-    encodeURIComponent(number)
-
-  );
-
-
-
-}
-
-
-
-/*
-
- * PDF
-
- */
-
-async function getBordereauPdf(number) {
-
-
-
-  return request(
-
-    "/bordereauPiece/" +
-
-    encodeURIComponent(number)
-
-  );
-
-
-
-}
-
-
-
-/*
-
- * Create Shipment
-
- */
+const axios = require('axios');
+
+const api = axios.create({
+  baseURL: process.env.POSTE_API_BASE_URL || 'https://myship.poste.tn/brp-v4/api/ipost',
+  timeout: 30000,
+  headers: { Accept: 'application/json', 'Content-Type': 'application/json' }
+});
+
+api.interceptors.request.use((config) => {
+  if (process.env.POSTE_API_TOKEN) {
+    config.headers.Authorization = `Bearer ${process.env.POSTE_API_TOKEN}`;
+  }
+  if (process.env.POSTE_API_KEY) {
+    config.headers['x-api-key'] = process.env.POSTE_API_KEY;
+  }
+  return config;
+});
 
 async function createShipment(payload) {
-
-
-
-  return request(
-
-    "/shipment",
-
-    {
-
-      method: "POST",
-
-      body: JSON.stringify(payload)
-
-    }
-
-  );
-
-
-
+  const response = await api.post('/shipment', payload);
+  return response.data;
 }
 
+async function getBordereau(pieceId) {
+  const response = await api.get(`/bordereauPiece/${encodeURIComponent(pieceId)}`);
+  return response.data;
+}
 
+async function trackShipment(num) {
+  const response = await api.get('/track', { params: { num } });
+  return response.data;
+}
 
-module.exports = {
-
-  getTracking,
-
-  getBordereauPdf,
-
-  createShipment
-
-};
+module.exports = { createShipment, getBordereau, trackShipment };
