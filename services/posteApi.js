@@ -1,29 +1,49 @@
 
 const axios = require('axios');
 
-async function testPosteConnection() {
-  try {
-    const response = await axios.get(
-      'https://myship.poste.tn/brp-v4/api/ipost/track',
-      {
-        params: { num: 'EI004878108TN' },
-        headers: {
-          Authorization: process.env.POSTE_API_TOKEN,
-          Accept: 'application/json'
-        },
-        timeout: 15000
-      }
-    );
-
-    console.log('POSTE TEST SUCCESS:', response.status);
-    console.log(response.data);
-
-  } catch (error) {
-    console.error('POSTE TEST FAILED:', {
-      message: error.message,
-      code: error.code,
-      status: error.response?.status,
-      response: error.response?.data
-    });
+const api = axios.create({
+  baseURL: process.env.POSTE_API_BASE_URL ||
+    'https://myship.poste.tn/brp-v4/api/ipost',
+  timeout: 30000,
+  headers: {
+    Accept: 'application/json',
+    'Content-Type': 'application/json'
   }
+});
+
+api.interceptors.request.use((config) => {
+  if (process.env.POSTE_API_TOKEN) {
+    config.headers.Authorization = process.env.POSTE_API_TOKEN;
+  }
+
+  if (process.env.POSTE_API_COOKIE) {
+    config.headers.Cookie = process.env.POSTE_API_COOKIE;
+  }
+
+  return config;
+});
+
+async function createShipment(payload) {
+  const response = await api.post('/shipment', payload);
+  return response.data;
 }
+
+async function getBordereau(pieceId) {
+  const response = await api.get(
+    `/bordereauPiece/${encodeURIComponent(pieceId)}`
+  );
+  return response.data;
+}
+
+async function trackShipment(num) {
+  const response = await api.get('/track', {
+    params: { num }
+  });
+  return response.data;
+}
+
+module.exports = {
+  createShipment,
+  getBordereau,
+  trackShipment
+};
