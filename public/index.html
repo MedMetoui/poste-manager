@@ -1,205 +1,123 @@
 <!DOCTYPE html>
-
-<html lang="fr">
-
+<html lang="en">
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-
-<title>Poste Manager</title>
-
-
-
-<link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#015957" />
+  <meta name="description" content="Poste Manager shipment dashboard" />
+  <title>Poste Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
-
-
-
 <body>
-
-
-
-<div class="sidebar">
-
-
-
-    <div class="brand">
-
-        POSTE MANAGER
-
-    </div>
-
-
-
-    <button class="nav-link active" data-page="dashboard">
-
-        Dashboard
-
-    </button>
-
-
-
-    <button class="nav-link" data-page="tracking">
-
-        Tracking
-
-    </button>
-
-
-
-    <button class="nav-link" data-page="bordereau">
-
-        Bordereau PDF
-
-    </button>
-
-
-
-    <button class="nav-link" data-page="shipment">
-
-        Créer Bordereau
-
-    </button>
-
-
-
-    <button class="nav-link" data-page="history">
-
-        Historique
-
-    </button>
-
-
-
-</div>
-
-
-
-<div class="main">
-
-
-
-    <div class="topbar">
-
-        <h1>Poste Tunisienne Manager</h1>
-
-    </div>
-
-
-
-    <!-- DASHBOARD -->
-
-
-
-    <section id="dashboard" class="page active">
-
-
-
-        <div class="cards">
-
-
-
-            <div class="card stat">
-
-                <h3>Tracking</h3>
-
-                <span id="trackingCount">0</span>
-
-            </div>
-
-
-
-            <div class="card stat">
-
-                <h3>PDF</h3>
-
-                <span id="pdfCount">0</span>
-
-            </div>
-
-
-
-            <div class="card stat">
-
-                <h3>Historique</h3>
-
-                <span id="historyCount">0</span>
-
-            </div>
-
-
-
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Poste Manager home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9.5 16 3l12 6.5v13L16 29 4 22.5v-13Z"/><path d="m4.5 9.8 11.5 6.4 11.5-6.4M16 16.2V28M10 6.3l12 6.5"/></svg></span>
+        <span><strong>poste<span>manager</span></strong><small>SHIPMENT CONTROL</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-item" data-page="new-shipment"><span class="nav-icon">＋</span> New shipment</button>
+        <button class="nav-item" data-page="tracking"><span class="nav-icon">⌖</span> Track shipment</button>
+        <button class="nav-item" data-page="bordereau"><span class="nav-icon">▤</span> Bordereau</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Check your API settings and connection before sending shipments.</p><button id="checkConnection" class="help-link">Check connection <span>→</span></button></div>
+        <div class="user-mini"><div class="avatar">PM</div><div><strong>Poste Manager</strong><small>Workspace admin</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbTitle">Dashboard</strong></div>
+        <div class="top-actions"><span class="today" id="todayLabel"></span><span class="status-dot" title="Application ready"></span><span class="top-avatar">PM</span></div>
+      </header>
+
+      <section class="page active-page" id="page-dashboard">
+        <div class="page-heading"><div><div class="eyebrow">OVERVIEW</div><h1>Good day <span class="wave">✦</span></h1><p>Here's what's happening with your shipments.</p></div><button class="button button-primary" data-go="new-shipment"><span>＋</span> Create shipment</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total shipments</span><span class="stat-icon teal">▣</span></div><div class="stat-value" id="totalCount">—</div><div class="stat-foot">Created in this session</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Delivered</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="deliveredCount">—</div><div class="stat-foot">Based on lookups this session</div></article>
+          <article class="stat-card"><div class="stat-top"><span>In transit</span><span class="stat-icon blue">↗</span></div><div class="stat-value" id="transitCount">—</div><div class="stat-foot">Based on lookups this session</div></article>
+          <article class="stat-card"><div class="stat-top"><span>API connection</span><span class="stat-icon amber">⌁</span></div><div class="stat-value status-value" id="apiStatus">Unknown</div><div class="stat-foot" id="apiStatusNote">Not checked yet</div></article>
         </div>
-
-
-
-    </section>
-
-
-
-    <!-- TRACKING -->
-
-
-
-    <section id="tracking" class="page">
-
-
-
-        <div class="card">
-
-
-
-            <h2>Tracking</h2>
-
-
-
-            <div class="search-row">
-
-
-
-                <input
-
-                    id="trackingInput"
-
-                    placeholder="EI000601889TN">
-
-
-
-                <button id="trackBtn">
-
-                    Rechercher
-
-                </button>
-
-
-
-            </div>
-
-
-
-            <div id="trackingResult"
-
-                 class="result-box">
-
-            </div>
-
-
-
+        <div class="dashboard-grid">
+          <article class="panel quick-panel"><div class="panel-heading"><div><h2>Quick actions</h2><p>Jump straight into a task.</p></div><span class="panel-kicker">SHORTCUTS</span></div>
+            <button class="quick-action" data-go="new-shipment"><span class="quick-icon">＋</span><span><strong>Create a shipment</strong><small>Register a new parcel with Poste Tunisienne</small></span><b>→</b></button>
+            <button class="quick-action" data-go="tracking"><span class="quick-icon">⌖</span><span><strong>Track a shipment</strong><small>View the latest tracking events</small></span><b>→</b></button>
+            <button class="quick-action" data-go="bordereau"><span class="quick-icon">▤</span><span><strong>Find a bordereau</strong><small>Retrieve details using a Piece ID</small></span><b>→</b></button>
+          </article>
+          <article class="panel recent-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Your latest actions in this browser session.</p></div><span class="panel-kicker">LIVE SESSION</span></div><div id="recentActivity" class="empty-state"><span class="empty-icon">◷</span><strong>No activity yet</strong><p>Shipment lookups and creations will appear here.</p></div></article>
         </div>
+        <div class="notice"><span class="notice-icon">i</span><div><strong>Connected to Poste Tunisienne API</strong><p>Requests are sent securely through your Node.js backend. API credentials, if required, belong in your server environment variables — never in browser code.</p></div></div>
+      </section>
 
+      <section class="page" id="page-new-shipment">
+        <div class="page-heading"><div><div class="eyebrow">SHIPMENT MANAGEMENT</div><h1>Create a shipment</h1><p>Enter sender, recipient, customs and package details.</p></div><span class="step-pill"><span class="step-dot"></span> API request</span></div>
+        <form id="shipmentForm" class="form-layout">
+          <div class="form-main">
+            <article class="panel form-panel"><div class="section-heading"><span class="section-number">01</span><div><h2>Recipient details</h2><p>Where should this shipment be delivered?</p></div></div><div class="field-grid">
+              <label class="field span-2">Recipient / contact name<input name="recipientName" value="Nour el houda ben ahmed" required /></label>
+              <label class="field span-2">Company name<input name="companyName" value="BlendJetFR" /></label>
+              <label class="field span-2">Address line 1<input name="addressLine1" value="Avenue" required /></label>
+              <label class="field">City<input name="city" value="ILLFURTH" required /></label><label class="field">State / region<input name="state" value="ILLFURTH" /></label>
+              <label class="field">Postal code<input name="postalCode" value="68720" required /></label><label class="field">Country code<input name="countryCode" value="FR" maxlength="2" required /></label>
+              <label class="field">Country name<input name="countryName" value="France" required /></label><label class="field">Phone number<input name="recipientPhone" value="+33123456789" /></label>
+              <label class="field">Department<input name="destDepartment" value="DTRA" /></label>
+            </div></article>
+            <article class="panel form-panel"><div class="section-heading"><span class="section-number">02</span><div><h2>Sender details</h2><p>Contact information for the shipper.</p></div></div><div class="field-grid">
+              <label class="field">Contact name<input name="shipperName" value="nba" required /></label><label class="field">Email<input name="shipperEmail" type="email" value="string@gm.vom" /></label>
+              <label class="field">Phone number<input name="shipperPhone" value="87965123" /></label><label class="field">GSM number<input name="gsmNumber" type="number" value="1254854" /></label>
+              <label class="field">Fax number<input name="faxNumber" value="21012824" /></label><label class="field">Department<input name="shipperDepartment" value="SI" /></label>
+            </div></article>
+            <article class="panel form-panel"><div class="section-heading"><span class="section-number">03</span><div><h2>Service & package</h2><p>Choose the postal service and define each package.</p></div></div><div class="field-grid">
+              <label class="field">Service code<input name="codeService" value="RPP-I" required /></label><label class="field">Package type<input name="packageType" value="M" required /></label>
+              <label class="field span-2">Shipment description<input name="description" value="envoi international" /></label>
+              <label class="field">Insurance amount<input name="assuranceAmount" type="number" step="0.001" value="0.120" /></label><label class="field">Cash on delivery amount<input name="cashDeliveryAmount" type="number" step="0.001" placeholder="Leave blank if not applicable" /></label>
+            </div>
+              <div class="inline-options"><label class="check-field"><input type="checkbox" name="hasInsurance" checked /> <span>Insured shipment</span></label><label class="check-field"><input type="checkbox" name="cashOnDelivery" /> <span>Cash on delivery</span></label></div>
+              <div class="pieces-heading"><div><h3>Package dimensions</h3><p>Dimensions and weight for each piece.</p></div><button type="button" class="button button-secondary button-small" id="addPiece">＋ Add package</button></div>
+              <div id="piecesList" class="pieces-list"></div>
+            </article>
+            <article class="panel form-panel"><div class="section-heading"><span class="section-number">04</span><div><h2>Customs declaration</h2><p>International shipment declaration and invoice details.</p></div></div><div class="field-grid">
+              <label class="field">Invoice number<input name="numberInvoice" value="FA_021" /></label><label class="field">Invoice type<select name="invoiceType"><option value="CommercialInvoice">Commercial invoice</option><option value="ProformaInvoice">Proforma invoice</option><option value="Other">Other</option></select></label>
+              <label class="field">Currency<input name="currency" value="EUR" /></label><label class="field">Nature code<input name="natureCode" value="32" /></label>
+              <label class="field">HS code<input name="codeHS" value="844819" /></label><label class="field">Item description<input name="itemDescription" value="pantalons" /></label>
+              <label class="field">Origin country<input name="originCountry" value="Tunisie" /></label><label class="field">Net weight<input name="netWeight" type="number" step="0.001" value="10" /></label>
+              <label class="field">Quantity<input name="quantity" type="number" value="10" /></label><label class="field">Incoterms<input name="incoterms" value="string" /></label>
+              <label class="field">Handling code<input name="handlingCode" value="N" /></label><label class="field">Operating regime<input name="operatingRegime" value="125" /></label>
+              <label class="field">Payment terms<input name="paymentsTerms" value="Sans paiement" /></label><label class="field">Bank reference<input name="refBancaire" value="012541" /></label>
+              <label class="field span-2">Customs comments<textarea name="customsComments" rows="2">un envoi .....</textarea></label>
+            </div></article>
+            <article class="panel form-panel"><div class="section-heading"><span class="section-number">05</span><div><h2>Additional options</h2><p>Choose notifications and return services.</p></div></div><div class="option-grid">
+              <label class="check-field"><input type="checkbox" name="returnDocOption" /> <span>Return documents</span></label><label class="check-field"><input type="checkbox" name="returnOption" /> <span>Return shipment</span></label><label class="check-field"><input type="checkbox" name="returnRecipt" /> <span>Return receipt</span></label><label class="check-field"><input type="checkbox" name="shipmentInterSite" /> <span>Inter-site shipment</span></label><label class="check-field"><input type="checkbox" name="smsNotification" /> <span>SMS notification</span></label>
+              <label class="field span-2">SMS telephone number<input name="smsTelNumber" placeholder="Optional phone number" /></label>
+            </div></article>
+          </div>
+          <aside class="form-aside"><div class="panel summary-panel"><div class="summary-top"><span class="summary-icon">▣</span><div><strong>Shipment summary</strong><small>Review before submitting</small></div></div><div class="summary-line"><span>Service</span><strong id="summaryService">RPP-I</strong></div><div class="summary-line"><span>Packages</span><strong id="summaryPieces">2</strong></div><div class="summary-line"><span>Recipient country</span><strong id="summaryCountry">France</strong></div><div class="summary-line"><span>Insurance</span><strong id="summaryInsurance">Yes</strong></div><div class="summary-divider"></div><p class="summary-hint">Please verify all details. The shipment will be sent to Poste Tunisienne when you submit.</p><button class="button button-primary button-full" type="submit" id="submitShipment">Create shipment <span>→</span></button><p class="secure-note">⌑ Secure server-side API request</p></div></aside>
+        </form>
+      </section>
 
+      <section class="page" id="page-tracking">
+        <div class="page-heading"><div><div class="eyebrow">SHIPMENT MANAGEMENT</div><h1>Track a shipment</h1><p>Follow a parcel's journey with its tracking number.</p></div></div>
+        <article class="panel lookup-panel"><div class="lookup-icon">⌖</div><div class="lookup-copy"><h2>Where is your shipment?</h2><p>Enter the Piece ID or tracking number provided by Poste Tunisienne.</p></div><form id="trackingForm" class="lookup-form"><input name="trackingNumber" placeholder="e.g. EI000601889TN" required /><button class="button button-primary" type="submit">Track shipment <span>→</span></button></form></article>
+        <div id="trackingResult" class="result-area"></div>
+      </section>
 
-    </section>
-
-
-
-    <!-- PDF -->
-
-
-
-    <section id=
+      <section class="page" id="page-bordereau">
+        <div class="page-heading"><div><div class="eyebrow">SHIPMENT DOCUMENTS</div><h1>Bordereau lookup</h1><p>Retrieve the bordereau information using a Piece ID.</p></div></div>
+        <article class="panel lookup-panel"><div class="lookup-icon document-icon">▤</div><div class="lookup-copy"><h2>Find a bordereau</h2><p>Enter the Piece ID to retrieve the associated postal document data.</p></div><form id="bordereauForm" class="lookup-form"><input name="pieceId" placeholder="e.g. EI004878108TN" required /><button class="button button-primary" type="submit">Get bordereau <span>→</span></button></form></article>
+        <div id="bordereauResult" class="result-area"></div>
+      </section>
+      <footer class="footer"><span>© <span id="year"></span> Poste Manager</span><span>Powered by your Poste Tunisienne API integration</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
