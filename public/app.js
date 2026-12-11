@@ -1,275 +1,185 @@
-// --------------------------------
-// Navigation
-// --------------------------------
+document.addEventListener("DOMContentLoaded", function () {
 
-const menuButtons =
-document.querySelectorAll(".menu-btn");
 
-const tabs =
-document.querySelectorAll(".tab");
 
-menuButtons.forEach(button => {
+    // Navigation Dashboard
 
-    button.addEventListener("click", () => {
 
-        menuButtons.forEach(b =>
-            b.classList.remove("active")
-        );
 
-        tabs.forEach(tab =>
-            tab.classList.remove("active")
-        );
+    const buttons = document.querySelectorAll(".menu-btn");
 
-        button.classList.add("active");
 
-        document
-            .getElementById(
-                button.dataset.tab
-            )
-            .classList
-            .add("active");
 
-    });
+    buttons.forEach(button => {
 
-});
 
-// --------------------------------
-// DOM
-// --------------------------------
 
-const trackingInput =
-document.getElementById("trackingInput");
+        button.addEventListener("click", function () {
 
-const trackBtn =
-document.getElementById("trackBtn");
 
-const resultDiv =
-document.getElementById("result");
 
-const pdfInput =
-document.getElementById("pdfInput");
+            document.querySelectorAll(".menu-btn")
 
-const pdfBtn =
-document.getElementById("pdfBtn");
+                .forEach(btn => btn.classList.remove("active"));
 
-const pdfViewer =
-document.getElementById("pdfViewer");
 
-const historyList =
-document.getElementById("historyList");
 
-// --------------------------------
-// History
-// --------------------------------
+            document.querySelectorAll(".page")
 
-function getHistory() {
+                .forEach(page => page.classList.remove("active"));
 
-    return JSON.parse(
-        localStorage.getItem("myshipHistory")
-        || "[]"
-    );
 
-}
 
-function saveHistory(number) {
+            button.classList.add("active");
 
-    let history = getHistory();
 
-    history =
-    history.filter(item =>
-        item !== number
-    );
 
-    history.unshift(number);
+            const targetPage =
 
-    history =
-    history.slice(0, 20);
+                button.getAttribute("data-page");
 
-    localStorage.setItem(
-        "myshipHistory",
-        JSON.stringify(history)
-    );
 
-    renderHistory();
 
-}
+            document.getElementById(targetPage)
 
-function renderHistory() {
+                .classList.add("active");
 
-    historyList.innerHTML = "";
 
-    const history =
-    getHistory();
 
-    if(history.length === 0){
+        });
 
-        historyList.innerHTML =
-        "<p>Aucun historique</p>";
 
-        return;
-    }
-
-    history.forEach(item => {
-
-        const div =
-        document.createElement("div");
-
-        div.className =
-        "history-item";
-
-        div.innerHTML =
-        item;
-
-        div.onclick = () => {
-
-            trackingInput.value =
-            item;
-
-            loadTracking(item);
-
-        };
-
-        historyList.appendChild(div);
 
     });
 
-}
 
-renderHistory();
 
-// --------------------------------
-// Tracking
-// --------------------------------
+    // Historique
 
-async function loadTracking(number){
 
-    try{
 
-        resultDiv.innerHTML =
-        "Chargement...";
+    const HISTORY_KEY = "poste-history";
 
-        const response =
-        await fetch(
-            "/api/track?num=" +
-            encodeURIComponent(number)
+
+
+    function getHistory() {
+
+
+
+        return JSON.parse(
+
+            localStorage.getItem(HISTORY_KEY) || "[]"
+
         );
 
-        const text =
-        await response.text();
 
-        let formatted;
 
-        try{
+    }
 
-            formatted =
-            JSON.stringify(
-                JSON.parse(text),
-                null,
-                2
-            );
+
+
+    function saveHistory(type, value) {
+
+
+
+        let history = getHistory();
+
+
+
+        history.unshift({
+
+            type: type,
+
+            value: value,
+
+            date: new Date().toLocaleString()
+
+        });
+
+
+
+        history = history.slice(0, 20);
+
+
+
+        localStorage.setItem(
+
+            HISTORY_KEY,
+
+            JSON.stringify(history)
+
+        );
+
+
+
+        renderHistory();
+
+
+
+    }
+
+
+
+    function renderHistory() {
+
+
+
+        const container =
+
+            document.getElementById("historyList");
+
+
+
+        if (!container) return;
+
+
+
+        const history = getHistory();
+
+
+
+        container.innerHTML = "";
+
+
+
+        if (history.length === 0) {
+
+
+
+            container.innerHTML =
+
+                "<p>Aucun historique</p>";
+
+
+
+            return;
+
+
 
         }
-        catch{
 
-            formatted =
-            text;
 
-        }
 
-        resultDiv.innerHTML =
-        `<pre>${formatted}</pre>`;
+        history.forEach(item => {
 
-        saveHistory(number);
 
-    }
-    catch(error){
 
-        resultDiv.innerHTML =
-        `
-        <div style="color:red">
-        ${error.message}
-        </div>
-        `;
+            const div =
 
-    }
+                document.createElement("div");
 
-}
 
-// --------------------------------
-// Search click
-// --------------------------------
 
-trackBtn.addEventListener(
-"click",
-() => {
+            div.className =
 
-    const num =
-    trackingInput.value.trim();
+                "history-item";
 
-    if(!num){
 
-        alert(
-        "Veuillez saisir un numéro"
-        );
 
-        return;
-    }
+            div.innerHTML = `
 
-    loadTracking(num);
+                <strong>${item.value}</strong>
 
-});
+                <br>
 
-// --------------------------------
-// ENTER key
-// --------------------------------
-
-trackingInput.addEventListener(
-"keydown",
-e => {
-
-    if(e.key === "Enter"){
-
-        trackBtn.click();
-
-    }
-
-});
-
-// --------------------------------
-// PDF Viewer
-// --------------------------------
-
-pdfBtn.addEventListener(
-"click",
-() => {
-
-    const num =
-    pdfInput.value.trim();
-
-    if(!num){
-
-        alert(
-        "Veuillez saisir un numéro"
-        );
-
-        return;
-
-    }
-
-    saveHistory(num);
-
-    pdfViewer.src =
-    "/api/bordereau/" +
-    encodeURIComponent(num);
-
-});
-
-// --------------------------------
-// Auto load test
-// --------------------------------
-
-trackingInput.value =
-"EI000601889TN";
-
-pdfInput.value =
-"EI004878108TN";
+                <small>${item.typ
