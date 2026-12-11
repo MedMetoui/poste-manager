@@ -1,38 +1,279 @@
-body {
-  max-width: 900px;
-  margin: 32px auto;
-  padding: 0 16px;
-  font: 16px Arial, sans-serif;
-  color: #172033;
-  background: #f3f6fb;
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+font-family:'Segoe UI',sans-serif;
+
 }
 
-section, #result {
-  margin: 16px 0;
-  padding: 20px;
-  border: 1px solid #dce3ec;
-  border-radius: 10px;
-  background: white;
+
+
+body{
+
+display:flex;
+
+background:#f4f4f4;
+
+height:100vh;
+
 }
 
-textarea, input {
-  width: 100%;
-  padding: 10px;
-  margin: 8px 0;
-  box-sizing: border-box;
+
+
+.sidebar{
+
+width:250px;
+
+background:#01592d;
+
+padding:20px;
+
+display:flex;
+
+flex-direction:column;
+
 }
 
-textarea {
-  min-height: 220px;
-  font-family: monospace;
+
+
+.logo{
+
+color:white;
+
+font-size:24px;
+
+font-weight:bold;
+
+margin-bottom:30px;
+
 }
 
-button {
-  padding: 10px 16px;
-  cursor: pointer;
+
+
+.menu-btn{
+
+background:transparent;
+
+border:none;
+
+padding:15px;
+
+text-align:left;
+
+color:white;
+
+cursor:pointer;
+
+font-size:16px;
+
+border-radius:8px;
+
+margin-bottom:10px;
+
 }
 
-pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+
+
+.menu-btn:hover{
+
+background:#01783d;
+
+}
+
+
+
+.menu-btn.active{
+
+background:white;
+
+color:#01592d;
+
+font-weight:bold;
+
+}
+
+
+
+.main-content{
+
+flex:1;
+
+padding:25px;
+
+overflow:auto;
+
+}
+
+
+
+.header{
+
+margin-bottom:20px;
+
+}
+
+
+
+.header h1{
+
+color:#01592d;
+
+}
+
+
+
+.page{
+
+display:none;
+
+}
+
+
+
+.page.active{
+
+display:block;
+
+}
+
+
+
+.card{
+
+background:white;
+
+padding:25px;
+
+border-radius:15px;
+
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+
+}
+
+
+
+.search-box{
+
+display:flex;
+
+gap:10px;
+
+margin-top:20px;
+
+margin-bottom:20px;
+
+}
+
+
+
+.search-box input{
+
+flex:1;
+
+padding:12px;
+
+border:1px solid #b2b2b2;
+
+border-radius:8px;
+
+}
+
+
+
+.search-box button,
+
+#createShipmentBtn{
+
+background:#01592d;
+
+color:white;
+
+border:none;
+
+padding:12px 20px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+
+
+#pdfViewer{
+
+width:100%;
+
+height:700px;
+
+border:none;
+
+margin-top:20px;
+
+}
+
+
+
+.result-box{
+
+margin-top:20px;
+
+background:#fafafa;
+
+border:1px solid #ddd;
+
+padding:15px;
+
+border-radius:10px;
+
+white-space:pre-wrap;
+
+}
+
+
+
+.grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:10px;
+
+margin-top:20px;
+
+margin-bottom:20px;
+
+}
+
+
+
+.grid input{
+
+padding:12px;
+
+border:1px solid #b2b2b2;
+
+border-radius:8px;
+
+}
+
+
+
+.history-item{
+
+padding:15px;
+
+background:#f7f7f7;
+
+margin-bottom:10px;
+
+border-radius:8px;
+
+cursor:pointer;
+
 }
