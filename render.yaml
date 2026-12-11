@@ -1,23 +1,15 @@
 services:
-
   - type: web
-
     name: poste-manager
-
     runtime: node
-
     plan: free
-
-
-
     buildCommand: npm install
-
     startCommand: npm start
-
-
-
+    healthCheckPath: /api/health
     envVars:
-
-      - key: POSTE_API_KEY
-
+      - key: NODE_VERSION
+        value: 20
+      - key: POSTE_API_BASE_URL
+        value: https://myship.poste.tn/brp-v4/api/ipost
+      - key: POSTE_API_TOKEN
         sync: false
