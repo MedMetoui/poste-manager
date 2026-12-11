@@ -1,0 +1,38 @@
+body {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 16px;
+  font: 16px Arial, sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+}
+
+section, #result {
+  margin: 16px 0;
+  padding: 20px;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  background: white;
+}
+
+textarea, input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+
+textarea {
+  min-height: 220px;
+  font-family: monospace;
+}
+
+button {
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

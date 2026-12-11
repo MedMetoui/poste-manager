@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShip Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">
+            📦 MyShip
+        </div>
+
+        <button class="menu-btn active" data-tab="tracking">
+            🔎 Tracking
+        </button>
+
+        <button class="menu-btn" data-tab="pdf">
+            📄 Bordereau
+        </button>
+
+        <button class="menu-btn" data-tab="history">
+            🕒 Historique
+        </button>
+
+    </div>
+
+    <div class="content">
+
+        <div class="header">
+
+            <h1>Poste Tunisienne Dashboard</h1>
+
+        </div>
+
+        <!-- TRACKING -->
+
+        <div id="tracking" class="tab active">
+
+            <div class="card">
+
+                <h2>Tracking</h2>
+
+                <div class="search-zone">
+
+                    <input
+                        type="text"
+                        id="trackingInput"
+                        placeholder="EI000601889TN">
+
+                    <button id="trackBtn">
+                        Rechercher
+                    </button>
+
+                </div>
+
+                <div id="result">
+
+                    Aucun résultat
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PDF -->
+
+        <div id="pdf" class="tab">
+
+            <div class="card">
+
+                <h2>Bordereau PDF</h2>
+
+                <div class="search-zone">
+
+                    <input
+                        type="text"
+                        id="pdfInput"
+                        placeholder="EI004878108TN">
+
+                    <button id="pdfBtn">
+                        Charger PDF
+                    </button>
+
+                </div>
+
+                <iframe
+                    id="pdfViewer">
+                </iframe>
+
+            </div>
+
+        </div>
+
+        <!-- HISTORY -->
+
+        <div id="history" class="tab">
+
+            <div class="card">
+
+                <h2>Historique</h2>
+
+                <div id="historyList">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
