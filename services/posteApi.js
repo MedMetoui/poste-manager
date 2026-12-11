@@ -1,9 +1,9 @@
 const axios = require('axios');
 
-const api = axios.create({
-  baseURL: process.env.POSTE_API_BASE_URL || 'https://myship.poste.tn/brp-v4/api/ipost',
+const posteApi = axios.create({
+  baseURL: "https://myship.poste.tn/brp-v4/api/ipost",
   timeout: 30000,
-  headers: { Accept: 'application/json', 'Content-Type': 'application/json' }
+  headers: { Authorization: process.env.POSTE_API_TOKEN , Accept: "application/json" }
 });
 
 api.interceptors.request.use((config) => {
@@ -31,4 +31,4 @@ async function trackShipment(num) {
   return response.data;
 }
 
-module.exports = { createShipment, getBordereau, trackShipment };
+module.exports = posteApi;
