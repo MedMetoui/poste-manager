@@ -1,48 +1,56 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
 
 
-    // Navigation Dashboard
+    // ==============================
+
+    // Navigation
+
+    // ==============================
 
 
 
-    const buttons = document.querySelectorAll(".menu-btn");
+    document.querySelectorAll(".nav-link")
+
+        .forEach(btn => {
 
 
 
-    buttons.forEach(button => {
+            btn.addEventListener("click", () => {
 
 
 
-        button.addEventListener("click", function () {
+                document.querySelectorAll(".nav-link")
+
+                    .forEach(x => x.classList.remove("active"));
 
 
 
-            document.querySelectorAll(".menu-btn")
+                document.querySelectorAll(".page")
 
-                .forEach(btn => btn.classList.remove("active"));
-
-
-
-            document.querySelectorAll(".page")
-
-                .forEach(page => page.classList.remove("active"));
+                    .forEach(x => x.classList.remove("active"));
 
 
 
-            button.classList.add("active");
+                btn.classList.add("active");
 
 
 
-            const targetPage =
-
-                button.getAttribute("data-page");
+                const target = btn.dataset.page;
 
 
 
-            document.getElementById(targetPage)
+                document
 
-                .classList.add("active");
+                    .getElementById(target)
+
+                    .classList
+
+                    .add("active");
+
+
+
+            });
 
 
 
@@ -50,11 +58,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-    });
+    // ==============================
 
+    // History
 
-
-    // Historique
+    // ==============================
 
 
 
@@ -64,15 +72,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getHistory() {
 
-
-
         return JSON.parse(
 
             localStorage.getItem(HISTORY_KEY) || "[]"
 
         );
-
-
 
     }
 
@@ -88,9 +92,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         history.unshift({
 
-            type: type,
+            type,
 
-            value: value,
+            value,
 
             date: new Date().toLocaleString()
 
@@ -114,7 +118,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         renderHistory();
 
-
+        updateDashboardStats();
 
     }
 
@@ -154,8 +158,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             return;
 
-
-
         }
 
 
@@ -172,14 +174,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
             div.className =
 
-                "history-item";
-
-
-
-            div.innerHTML = `
-
-                <strong>${item.value}</strong>
-
-                <br>
-
-                <small>${item.typ
+                "his
