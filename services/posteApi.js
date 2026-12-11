@@ -1,12 +1,12 @@
 const API_BASE =
 
-"https://myship.poste.tn/brp-v4/api/ipost";
+  "https://myship.poste.tn/brp-v4/api/ipost";
 
 
 
-const TOKEN =
+const API_KEY =
 
-process.env.POSTE_API_KEY;
+  process.env.POSTE_API_KEY;
 
 
 
@@ -16,65 +16,61 @@ process.env.POSTE_API_KEY;
 
  */
 
-async function request(
-
-    endpoint,
-
-    options = {}
-
-) {
+async function request(endpoint, options = {}) {
 
 
 
-    const response = await fetch(
-
-        API_BASE + endpoint,
-
-        {
-
-            ...options,
+  console.log("Calling:", API_BASE + endpoint);
 
 
 
-            headers: {
+  const response = await fetch(
 
-                Authorization:
+    API_BASE + endpoint,
 
-                    `Token ${TOKEN}`,
+    {
 
+      ...options,
 
+      headers: {
 
-                Accept:
+        Authorization: API_KEY,
 
-                    "application/json",
+        Accept: "application/json",
 
+        ...(options.body
 
+          ? {
 
-                ...(options.body
+              "Content-Type":
 
-                    ? {
-
-                        "Content-Type":
-
-                            "application/json"
-
-                    }
-
-                    : {}),
-
-
-
-                ...(options.headers || {})
+                "application/json"
 
             }
 
-        }
+          : {}),
 
-    );
+        ...(options.headers || {})
+
+      }
+
+    }
+
+  );
 
 
 
-    return response;
+  console.log(
+
+    "Response Status:",
+
+    response.status
+
+  );
+
+
+
+  return response;
 
 }
 
@@ -86,25 +82,17 @@ async function request(
 
  */
 
-async function getTracking(
-
-    trackingNumber
-
-) {
+async function getTracking(number) {
 
 
 
-    return request(
+  return request(
 
-        "/track?num=" +
+    "/track?num=" +
 
-        encodeURIComponent(
+    encodeURIComponent(number)
 
-            trackingNumber
-
-        )
-
-    );
+  );
 
 
 
@@ -114,29 +102,21 @@ async function getTracking(
 
 /*
 
- * PDF Bordereau
+ * PDF
 
  */
 
-async function getBordereauPdf(
-
-    trackingNumber
-
-) {
+async function getBordereauPdf(number) {
 
 
 
-    return request(
+  return request(
 
-        "/bordereauPiece/" +
+    "/bordereauPiece/" +
 
-        encodeURIComponent(
+    encodeURIComponent(number)
 
-            trackingNumber
-
-        )
-
-    );
+  );
 
 
 
@@ -150,33 +130,23 @@ async function getBordereauPdf(
 
  */
 
-async function createShipment(
-
-    shipmentData
-
-) {
+async function createShipment(payload) {
 
 
 
-    return request(
+  return request(
 
-        "/shipment",
+    "/shipment",
 
-        {
+    {
 
-            method: "POST",
+      method: "POST",
 
+      body: JSON.stringify(payload)
 
+    }
 
-            body: JSON.stringify(
-
-                shipmentData
-
-            )
-
-        }
-
-    );
+  );
 
 
 
@@ -186,18 +156,10 @@ async function createShipment(
 
 module.exports = {
 
+  getTracking,
 
+  getBordereauPdf,
 
-    getTracking,
-
-
-
-    getBordereauPdf,
-
-
-
-    createShipment
-
-
+  createShipment
 
 };
