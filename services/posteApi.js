@@ -1,9 +1,12 @@
-const axios = require('axios');
+const axios = require("axios");
 
 const posteApi = axios.create({
   baseURL: "https://myship.poste.tn/brp-v4/api/ipost",
   timeout: 30000,
-  headers: { Authorization: process.env.POSTE_API_TOKEN , Accept: "application/json" }
+  headers: {
+    Authorization: process.env.POSTE_API_TOKEN,
+    Accept: "application/json"
+  }
 });
 
 api.interceptors.request.use((config) => {
