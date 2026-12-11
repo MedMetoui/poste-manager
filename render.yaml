@@ -1,10 +1,23 @@
 services:
+
   - type: web
+
     name: poste-manager
+
     runtime: node
+
     plan: free
+
+
+
     buildCommand: npm install
+
     startCommand: npm start
+
+
+
     envVars:
+
       - key: POSTE_API_KEY
+
         sync: false
