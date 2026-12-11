@@ -4,57 +4,23 @@ const path = require("path");
 
 
 
-const {
-
-  getTracking,
-
-  getBordereauPdf,
-
-  createShipment
-
-} = require("./services/posteApi");
-
-
-
 const app = express();
 
 
 
 app.use(express.json());
 
+app.use(express.static(path.join(__dirname, "public")));
 
 
-app.use(
 
-  express.static(
-
-    path.join(__dirname, "public")
-
-  )
-
-);
+const API_BASE = "https://myship.poste.tn/brp-v4/api/ipost";
 
 
 
 app.get("/", (req, res) => {
 
-
-
-  res.sendFile(
-
-    path.join(
-
-      __dirname,
-
-      "public",
-
-      "index.html"
-
-    )
-
-  );
-
-
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 
 });
 
@@ -62,230 +28,160 @@ app.get("/", (req, res) => {
 
 /*
 
- * TRACKING
+ * Tracking
 
  */
 
-
-
-app.get(
-
-  "/api/track",
-
-  async (req, res) => {
+app.get("/api/track", async (req, res) => {
 
 
 
-    try {
+  const num = req.query.num;
 
 
 
-      const number =
+  if (!num) {
 
-        req.query.num;
+    return res.status(400).json({
 
+      error: "Tracking number required"
 
+    });
 
-      if (!number) {
-
-
-
-        return res
-
-          .status(400)
-
-          .json({
-
-            error:
-
-              "Tracking number required"
-
-          });
+  }
 
 
+
+  try {
+
+
+
+    const response = await fetch(
+
+      `${API_BASE}/track?num=${encodeURIComponent(num)}`,
+
+      {
+
+        headers: {
+
+          Authorization: `Token ${process.env.POSTE_API_KEY}`,
+
+          Accept: "application/json"
+
+        }
 
       }
 
-
-
-      const response =
-
-        await getTracking(number);
+    );
 
 
 
-      const text =
-
-        await response.text();
+    const data = await response.text();
 
 
 
-      res
-
-        .status(response.status)
-
-        .send(text);
+    res.status(response.status).send(data);
 
 
 
-    }
-
-    catch (error) {
+  } catch (err) {
 
 
 
-      console.error(error);
+    res.status(500).json({
 
+      error: err.message
 
-
-      res
-
-        .status(500)
-
-        .json({
-
-          error:
-
-            error.message
-
-        });
-
-
-
-    }
+    });
 
 
 
   }
 
-);
+});
 
 
 
 /*
 
- * PDF
+ * Bordereau PDF
 
  */
 
-
-
-app.get(
-
-  "/api/bordereau/:num",
-
-  async (req, res) => {
+app.get("/api/bordereau/:num", async (req, res) => {
 
 
 
-    try {
+  try {
 
 
 
-      const response =
+    const response = await fetch(
 
-        await getBordereauPdf(
+      `${API_BASE}/bordereauPiece/${req.params.num}`,
 
-          req.params.num
+      {
 
-        );
+        headers: {
 
+          Authorization: `Token ${process.env.POSTE_API_KEY}`
 
+        }
 
-      const buffer =
+      }
 
-        Buffer.from(
-
-          await response.arrayBuffer()
-
-        );
+    );
 
 
 
-      res.setHeader(
+    const buffer = Buffer.from(
 
-        "Content-Type",
+      await response.arrayBuffer()
 
-        response.headers.get(
-
-          "content-type"
-
-        ) || "application/pdf"
-
-      );
+    );
 
 
 
-      res.send(buffer);
+    res.setHeader(
+
+      "Content-Type",
+
+      response.headers.get("content-type") ||
+
+      "application/pdf"
+
+    );
 
 
 
-    }
-
-    catch (error) {
+    res.send(buffer);
 
 
 
-      console.error(error);
+  } catch (err) {
 
 
 
-      res.status(500).json({
+    res.status(500).json({
 
-        error: error.message
+      error: err.message
 
-      });
-
-
-
-    }
+    });
 
 
 
   }
 
-);
+});
 
 
 
-/*
-
- * CREATE SHIPMENT
-
- */
+const PORT = process.env.PORT || 3000;
 
 
 
-app.post(
+app.listen(PORT, () => {
 
-  "/api/shipment",
+  console.log("Running on port " + PORT);
 
-  async (req, res) => {
-
-
-
-    try {
-
-
-
-      const response =
-
-        await createShipment(
-
-          req.body
-
-        );
-
-
-
-      const text =
-
-        await response.text();
-
-
-
-      res
-
-        .status(response.status)
-
-    
+});
