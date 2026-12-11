@@ -6,5 +6,5 @@ services:
     buildCommand: npm install
     startCommand: npm start
     envVars:
-      - key: 30CD447A259FB42E23656E4D66B56ED1
+      - key: POSTE_API_KEY
         sync: false
