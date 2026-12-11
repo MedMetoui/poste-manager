@@ -1,123 +1,215 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyShip Dashboard</title>
 
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+<title>Poste Manager</title>
+
+
+
+<link rel="stylesheet" href="style.css">
+
+
+
 </head>
 
 <body>
 
-    <div class="sidebar">
 
-        <div class="logo">
-            📦 MyShip
-        </div>
 
-        <button class="menu-btn active" data-tab="tracking">
-            🔎 Tracking
-        </button>
+<div class="sidebar">
 
-        <button class="menu-btn" data-tab="pdf">
-            📄 Bordereau
-        </button>
 
-        <button class="menu-btn" data-tab="history">
-            🕒 Historique
-        </button>
+
+    <div class="logo">
+
+        POSTE MANAGER
 
     </div>
 
-    <div class="content">
 
-        <div class="header">
 
-            <h1>Poste Tunisienne Dashboard</h1>
+    <button class="menu-btn active" data-page="trackingPage">
 
-        </div>
+        Tracking
 
-        <!-- TRACKING -->
+    </button>
 
-        <div id="tracking" class="tab active">
 
-            <div class="card">
 
-                <h2>Tracking</h2>
+    <button class="menu-btn" data-page="pdfPage">
 
-                <div class="search-zone">
+        Bordereau PDF
 
-                    <input
-                        type="text"
-                        id="trackingInput"
-                        placeholder="EI000601889TN">
+    </button>
 
-                    <button id="trackBtn">
-                        Rechercher
-                    </button>
 
-                </div>
 
-                <div id="result">
+    <button class="menu-btn" data-page="shipmentPage">
 
-                    Aucun résultat
+        Création Bordereau
 
-                </div>
+    </button>
 
-            </div>
 
-        </div>
 
-        <!-- PDF -->
+    <button class="menu-btn" data-page="historyPage">
 
-        <div id="pdf" class="tab">
+        Historique
 
-            <div class="card">
+    </button>
 
-                <h2>Bordereau PDF</h2>
 
-                <div class="search-zone">
 
-                    <input
-                        type="text"
-                        id="pdfInput"
-                        placeholder="EI004878108TN">
+</div>
 
-                    <button id="pdfBtn">
-                        Charger PDF
-                    </button>
 
-                </div>
 
-                <iframe
-                    id="pdfViewer">
-                </iframe>
+<div class="main-content">
 
-            </div>
 
-        </div>
 
-        <!-- HISTORY -->
+    <div class="header">
 
-        <div id="history" class="tab">
-
-            <div class="card">
-
-                <h2>Historique</h2>
-
-                <div id="historyList">
-
-                </div>
-
-            </div>
-
-        </div>
+        <h1>Poste Tunisienne Dashboard</h1>
 
     </div>
 
-<script src="app.js"></script>
 
-</body>
-</html>
+
+    <!-- TRACKING -->
+
+
+
+    <div id="trackingPage" class="page active">
+
+
+
+        <div class="card">
+
+
+
+            <h2>Tracking</h2>
+
+
+
+            <div class="search-box">
+
+
+
+                <input
+
+                    id="trackingInput"
+
+                    placeholder="EI000601889TN">
+
+
+
+                <button id="trackBtn">
+
+                    Rechercher
+
+                </button>
+
+
+
+            </div>
+
+
+
+            <div id="trackingResult"
+
+                 class="result-box">
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <!-- PDF -->
+
+
+
+    <div id="pdfPage" class="page">
+
+
+
+        <div class="card">
+
+
+
+            <h2>Bordereau PDF</h2>
+
+
+
+            <div class="search-box">
+
+
+
+                <input
+
+                    id="pdfInput"
+
+                    placeholder="EI004878108TN">
+
+
+
+                <button id="pdfBtn">
+
+                    Charger PDF
+
+                </button>
+
+
+
+            </div>
+
+
+
+            <iframe id="pdfViewer"></iframe>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <!-- CREATION -->
+
+
+
+    <div id="shipmentPage" class="page">
+
+
+
+        <div class="card">
+
+
+
+            <h2>Création Bordereau</h2>
+
+
+
+            <div class="grid">
+
+
+
+                <
